@@ -9,6 +9,7 @@ PAGES = {
     "reservation_home": "https://reservation.sabahparks.org.my/",
     "reservation_tickets": "https://reservation.sabahparks.org.my/mountain-climbing/tickets",
 }
+IGNORE = re.compile(r"^(Last Updated|Updated|Copyright)\b", re.I)  # auto-changing date noise
 STATE = Path(__file__).parent / "state.json"
 UA = {"User-Agent": "Mozilla/5.0 (personal availability monitor)"}
 
@@ -26,7 +27,7 @@ def text_of(raw):
     raw = re.sub(r"(?s)<(script|style|noscript)[^>]*>.*?</\1>", "", raw)
     raw = re.sub(r"<[^>]+>", "\n", raw)
     lines = [re.sub(r"\s+", " ", l).strip() for l in html.unescape(raw).split("\n")]
-    return [l for l in lines if l]
+    return [l for l in lines if l and not IGNORE.match(l)]
 
 def main():
     old = json.loads(STATE.read_text()) if STATE.exists() else {}
@@ -55,6 +56,8 @@ def main():
         if name != "info" and re.search(r"2027", blob):
             urgent = True; msgs.append(f"[{name}] now mentions 2027")
         prev = old.get(name, {}).get("lines")
+        if prev is not None:
+            prev = [l for l in prev if not IGNORE.match(l)]
         if prev is not None and prev != lines:
             changed = True
             diff = [d for d in difflib.unified_diff(prev, lines, lineterm="", n=0)
