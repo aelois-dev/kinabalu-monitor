@@ -9,7 +9,7 @@ PAGES = {
     "reservation_home": "https://reservation.sabahparks.org.my/",
     "reservation_tickets": "https://reservation.sabahparks.org.my/mountain-climbing/tickets",
 }
-IGNORE = re.compile(r"^(Last Updated|Updated|Copyright)\b", re.I)  # auto-changing date noise
+IGNORE = re.compile(r"^(?:(Last Updated|Updated|Copyright|Last refreshed|Google Analytics)\b|[\d,.]+$|\d{1,2} \w+ 20\d\d, \d{1,2}:\d{2} [AP]M$)", re.I)  # auto-changing date noise
 STATE = Path(__file__).parent / "state.json"
 UA = {"User-Agent": "Mozilla/5.0 (personal availability monitor)"}
 
