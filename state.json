@@ -385,23 +385,15 @@
    "Open full-size poster",
    "Sabah Parks",
    "Parks Ecosystem Prosper People of Sabah",
-   "Updated daily",
    "Website Traffic",
    "A summary of page views recorded through Google Analytics.",
    "Total recorded page views",
-   "5,930,064",
    "Y",
    "This year (2026)",
-   "1,127,561",
    "M",
    "This month",
-   "23,177",
    "W",
    "This week",
-   "38,696",
-   "Last refreshed",
-   "02 December 2026, 12:15 AM",
-   "Google Analytics",
    "Headquarters :",
    "Block H, Level 1-5, Lot 45 & 46, Signature Office,",
    "KK Times Square, Kota Kinabalu,",
@@ -419,14 +411,12 @@
    "Cookie Policy",
    "Privacy Policy",
    "Security Policy",
-   "Copyright Notice",
    "FOLLOW US",
    "Stay connected with our parks.",
    "Web Visitor Statistics",
    "\u00a9",
    "Sabah Parks",
    ". All rights reserved.",
-   "Last Updated: 2 December 2026",
    "\ud83c\udf19 See the park website at night",
    "TAVI",
    "\u2726",
@@ -547,8 +537,7 @@
    "Follow Us",
    "Others",
    "Privacy Policy",
-   "Terms and Conditions",
-   "Copyright \u00a9 Sabah Parks"
+   "Terms and Conditions"
   ]
  },
  "reservation_tickets": {
@@ -736,8 +725,7 @@
    "Follow Us",
    "Others",
    "Privacy Policy",
-   "Terms and Conditions",
-   "Copyright \u00a9 Sabah Parks"
+   "Terms and Conditions"
   ]
  }
 }
